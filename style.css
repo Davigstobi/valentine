@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Comic Sans MS", cursive;
+  }
+  body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .container {
+    background: #fff0f5;
+    padding: 50px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: popIn 1s ease;
+    z-index: 10;
+    position: relative;
+  }
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    animation: fadeIn 1s ease;
+  }
+  .buttons {
+    position: relative;
+    height: 80px; /* enough space for buttons to move */
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    z-index: 10;
+  }
+  #yesBtn {
+    background-color: #ff69b4;
+    color: white;
+  }
+  #yesBtn:hover {
+    transform: scale(1.1);
+  }
+  #noBtn {
+    background-color: #ddd;
+    position: absolute;
+    top: 0;
+    left: 150px; /* initial position */
+  }
+  #message {
+    margin-top: 25px;
+    font-size: 22px;
+    color: #ff1493;
+    animation: fadeIn 1s ease;
+  }
+  /* Page animations */
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(-45deg);
+    animation: float 4s linear infinite;
+    border-radius: 5px;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+  }
+  .heart::before {
+    top: -10px;
+    left: 0;
+  }
+  .heart::after {
+    left: 10px;
+    top: 0;
+  }
+  @keyframes float {
+    0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+    100% { transform: translateY(-500px) rotate(-45deg); opacity: 0; }
+  }
